@@ -1,0 +1,30 @@
+# Vänd på ordet — meningar som spelas in hos Shipholm (en per rad, # = kommentar)
+Vänd på ordet!
+Byt första ljudet!
+Hm. Det blev inget ord. Prova en annan!
+Du hittade alla ord!
+Bra jobbat! Alla ord är hittade.
+mus
+hus
+grus
+ljus
+hatt
+katt
+ratt
+natt
+ko
+sko
+bo
+bro
+Rätt! mus!
+Rätt! hus!
+Rätt! grus!
+Rätt! ljus!
+Rätt! hatt!
+Rätt! katt!
+Rätt! ratt!
+Rätt! natt!
+Rätt! ko!
+Rätt! sko!
+Rätt! bo!
+Rätt! bro!
