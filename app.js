@@ -641,7 +641,7 @@ function drawIntro() {
 
 function drawSpel() {
   drawBg();
-  text('Vänd på ordet', W * 0.045, L.top, L.titleFs, COL.dim, 'left');
+  text('Vänd på ordet', Math.max(84, W * 0.045), L.top, L.titleFs, COL.dim, 'left');
   drawKottenSpel();
   drawMedaljer();
   drawCard();
