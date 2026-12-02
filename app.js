@@ -297,19 +297,21 @@ const RITA = {
     });
   },
   ratt() {
-    el(0, 2, 40, 40, '#4a423c');
-    el(0, 2, 31, 31, '#6d645b');
-    el(0, 2, 26, 26, '#3f3a34');
-    ctx.strokeStyle = '#4a423c'; ctx.lineWidth = 8; ctx.lineCap = 'round';
-    [Math.PI * 0.5, Math.PI * 1.5, -Math.PI * 0.5].forEach(a => {
+    // a steering wheel: an open ring with a grip, three spokes and a hub
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#4a423c'; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.arc(0, 2, 34, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#6d645b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 2, 34, Math.PI * 1.15, Math.PI * 1.55); ctx.stroke();
+    ctx.strokeStyle = '#4a423c'; ctx.lineWidth = 8;
+    [0, Math.PI, Math.PI * 0.5].forEach(a => {
       ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * 9, 2 + Math.sin(a) * 9);
-      ctx.lineTo(Math.cos(a) * 27, 2 + Math.sin(a) * 27);
+      ctx.moveTo(Math.cos(a) * 10, 2 + Math.sin(a) * 10);
+      ctx.lineTo(Math.cos(a) * 32, 2 + Math.sin(a) * 32);
       ctx.stroke();
     });
-    el(0, 2, 10, 10, '#4a423c');
-    el(0, 2, 4.5, 4.5, '#c9c2b8');
-    el(-12, -14, 10, 6, 'rgba(255,255,255,.20)');
+    el(0, 2, 13, 11, '#4a423c');
+    el(0, 2, 5, 4.5, '#c9c2b8');
   },
   natt() {
     rr(-44, -40, 88, 80, 13); ctx.fillStyle = '#2f3b5c'; ctx.fill();
@@ -322,14 +324,17 @@ const RITA = {
   },
   ko() {
     ctx.fillStyle = '#e6e0d4';
-    rr(-24, 26, 9, 20, 3); ctx.fill();
-    rr(-4, 28, 9, 18, 3); ctx.fill();
-    rr(16, 26, 9, 20, 3); ctx.fill();
+    [-28, -16, 10, 22].forEach(x => { rr(x, 26, 9, 20, 3); ctx.fill(); ctx.strokeStyle = '#8a7f75'; ctx.lineWidth = 2; ctx.stroke(); });
+    ctx.fillStyle = '#4a423c';
+    [-28, -16, 10, 22].forEach(x => { rr(x, 40, 9, 6, 2); ctx.fill(); });
     rr(-36, -4, 66, 38, 15); ctx.fillStyle = '#f6f2ea'; ctx.fill();
+    ctx.strokeStyle = '#8a7f75'; ctx.lineWidth = 2.5; ctx.stroke();
+    el(0, 32, 7, 5, '#f0b7bd');
     el(-16, 8, 11, 9, '#4a423c');
     el(12, 0, 8, 7, '#4a423c');
     el(2, 20, 6, 4.5, '#4a423c');
-    el(38, -16, 16, 13, '#f6f2ea');
+    ctx.beginPath(); ctx.ellipse(38, -16, 16, 13, 0, 0, Math.PI * 2); ctx.fillStyle = '#f6f2ea'; ctx.fill();
+    ctx.strokeStyle = '#8a7f75'; ctx.lineWidth = 2.5; ctx.stroke();
     el(46, -12, 8, 6, '#e8b3a8');
     el(36, -20, 2.4, 2.8, COL.ink);
     tri([30, -30], [26, -40], [34, -34], '#d8c9a8');
