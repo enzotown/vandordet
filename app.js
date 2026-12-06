@@ -9,6 +9,8 @@
 'use strict';
 
 const cv = document.getElementById('c');
+// Skolappar's snippet (class mode): a round is one word family, its level the family's number
+const report = (name, value) => window.skolappar?.event(name, value);
 const ctx = cv.getContext('2d');
 
 const COL = {
@@ -716,6 +718,8 @@ function nyFamilj() {
   const fake = f.fake.map(s => ({ onset: s, real: false, ord: s + f.rime }));
   G.tray = shuffle(rest.concat(fake));
   layout();
+  report('level', G.fam + 1);
+  report('round_start');
   setTimeout(() => { if (G.screen === 'spel') speak(G.word.ord, true); }, 350);
   setTimeout(() => { if (G.screen === 'spel') speak(ROST.fraga, true); }, 1250);
 }
@@ -737,6 +741,7 @@ function apply(b) {
     b.shake = G.t;
     SND.fel();
     G.misses++;
+    report('hint');
     speak(ROST.nej, true);
     return;
   }
@@ -754,6 +759,8 @@ function apply(b) {
 
   if (G.tray.filter(t => t.real).length === 0) {
     G.until = G.t + 2.9;
+    const real = f.ord.length - 1;
+    report('round_done', Math.round(100 * real / (real + G.misses)));
     SND.win();
     setTimeout(() => { if (G.screen === 'spel') speak(ROST.alla, true); }, 1300);
     for (let k = 0; k < 22; k++) konfetti(W / 2, H * 0.45, 1);
